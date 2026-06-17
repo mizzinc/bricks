@@ -847,6 +847,159 @@ Full script: see `bt-accordion` code element in the live project. Key behaviours
 
 ---
 
+## FILTER RADIO — `filter-radio`
+
+Bricks native filter element that renders radio button choices linked to a query loop. Clicking a choice filters the query loop output via AJAX.
+
+### How it works
+
+The filter element and query loop element are linked by a shared **Query ID**. The filter's `filterQueryId` must match the `id` of the query loop element. The filter renders choices and sends filter parameters to that query loop on selection.
+
+### Filter source modes
+
+| Mode | `filterSource` | Use case |
+|---|---|---|
+| **Taxonomy** | `"taxonomy"` (default) | Choices from a registered taxonomy's terms |
+| **WP Field** | `"wpField"` | Choices from post data — enables filtering by CPT posts instead of taxonomy terms |
+
+**Key discovery:** To list CPT posts as filter choices (e.g. 6 service posts), use `filterSource: "wpField"` with `wpPostField: "post_id"` and `sourceFieldType: "post"`. This bypasses the taxonomy requirement entirely.
+
+### Page structure
+
+```
+Section
+  Container
+    filter-radio          ← filterQueryId links to loop element ID
+    block (query loop)    ← element ID matches filterQueryId, hasLoop: true
+      [card template]     ← repeats per post
+```
+
+### JSON schema — taxonomy source (default)
+
+```json
+{
+  "id": "xxxxxx",
+  "name": "filter-radio",
+  "parent": "xxxxxx",
+  "children": [],
+  "settings": {
+    "filterQueryId": "xxxxxx",
+    "filterTaxonomy": "project_category",
+    "filterLabelAll": "All",
+    "filterHideCount": true,
+    "filterHideEmpty": true,
+    "filterHideAllOption": false,
+    "displayMode": "default",
+    "_cssGlobalClasses": ["rvefyc"]
+  }
+}
+```
+
+### JSON schema — WP Field source (CPT posts as choices)
+
+```json
+{
+  "id": "xxxxxx",
+  "name": "filter-radio",
+  "parent": "xxxxxx",
+  "children": [],
+  "settings": {
+    "filterQueryId": "xxxxxx",
+    "filterSource": "wpField",
+    "wpPostField": "post_id",
+    "sourceFieldType": "post",
+    "filterLabelAll": "All",
+    "filterHideCount": true,
+    "filterHideEmpty": true,
+    "filterHideAllOption": true,
+    "displayMode": "default",
+    "_cssGlobalClasses": ["rvefyc"]
+  }
+}
+```
+
+### Settings reference
+
+| Setting | Type | Notes |
+|---|---|---|
+| `filterQueryId` | string | Must match the `id` of the target query loop element |
+| `filterSource` | string | `"taxonomy"` (default) or `"wpField"` |
+| `filterTaxonomy` | string | Taxonomy slug — only used when `filterSource` is `"taxonomy"` |
+| `wpPostField` | string | WP field to use — `"post_id"` for CPT posts |
+| `sourceFieldType` | string | `"post"` when sourcing from posts |
+| `filterLabelAll` | string | Label for the "show all" option |
+| `filterHideCount` | boolean | Hide post count next to each choice |
+| `filterHideEmpty` | boolean | Hide choices with zero matching posts |
+| `filterHideAllOption` | boolean | Hide the "All" radio option |
+| `filterNiceName` | string | CSS class suffix for styling hooks |
+| `displayMode` | string | `"default"` — standard radio list |
+
+### Global class: `bt-filter-choices` (ID: `rvefyc`)
+
+Custom styling that transforms the default radio list into a bordered row layout with hidden indicators and full-width active-state backgrounds.
+
+```css
+.bt-filter-choices {
+  --brx-options-gap: 0;
+  width: 100%;
+}
+
+@media (max-height: 768px) and (min-width: 769px) {
+  .bt-filter-choices { display: none; }
+}
+
+@media (max-width: 768px) {
+  .bt-filter-choices { display: none; }
+}
+
+/* Hide the radio indicator */
+.bt-filter-choices .brx-input-indicator {
+  display: none;
+}
+
+/* Row styling + bottom border */
+.bt-filter-choices label {
+  padding-inline: var(--space-s);
+  padding-block: var(--space-xs);
+  transition: var(--transition);
+  border-bottom: 1px solid var(--neutral-semi-dark);
+}
+
+/* Top border on the first option to close the list */
+.bt-filter-choices li:first-child label {
+  border-top: 1px solid var(--neutral-semi-dark);
+}
+
+/* Checked state: full-width background */
+.bt-filter-choices label:has(input:checked) {
+  background-color: var(--primary-hover);
+}
+
+/* Hover state */
+.bt-filter-choices label:has(input[type="radio"]):hover {
+  background-color: var(--primary-hover);
+}
+
+/* Keep keyboard focus visible since the indicator is gone */
+.bt-filter-choices label:focus-within {
+  outline: none;
+}
+```
+
+### Responsive behaviour
+
+Hidden at `max-width: 768px` and at `max-height: 768px` (landscape tablets / short viewports). Assumes a mobile-alternative filter UI exists for those breakpoints.
+
+### Typography (set in global class panel, not custom CSS)
+
+| Property | Value |
+|---|---|
+| `font-size` | `var(--text-l)` |
+| `color` | `var(--neutral-semi-dark)` |
+| `font-weight` | `400` |
+
+---
+
 ## 18. ELEMENTS PENDING DOCUMENTATION
 
 The following elements require JSON export to document:
