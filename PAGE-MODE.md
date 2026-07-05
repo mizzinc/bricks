@@ -1,6 +1,6 @@
 # PAGE-MODE.md — Full-Page Conversion Protocol
 ## How Claude converts a complete page design into Bricks JSON
-Version: 1.0 — July 2026
+Version: 1.1 — July 2026
 
 Section-by-section output is the default workflow. **Page mode** is invoked when the
 input is a full-page design and the deliverable is one importable page.
@@ -47,8 +47,11 @@ everything in one pass, emit the manifest first, then Phase 2 in the same respon
 Emit one **PAGE-SHARED CLASSES** block before any section. It contains every global
 class referenced by more than one section, declared exactly once:
 
-- `brx-animate` (live project ID, e.g. `vcvrjs`) — never re-declared per section
-- `brx-animate--stagger-delay` — empty settings object, declared once
+- `brx-animate` (live project ID, e.g. `vcvrjs`) — declared once if ANY standalone
+  animated element exists on the page. Per RULES.md Section 3 rule 4: standalone
+  animated elements reference it; stagger children do NOT
+- `brx-animate--stagger-delay` — empty settings object, declared once if any
+  stagger group exists
 - Button classes (`btn--[active colour]`) — class reference only, no CSS
 - Any shared utility classes used across sections
 
@@ -114,4 +117,4 @@ Followed by the consolidated FLAG list for the whole page.
 
 ---
 
-*Version 1.0 — July 2026*
+*Version 1.1 — July 2026: shared-class rules aligned with conditional brx-animate resolution (RULES §3 rule 4).*

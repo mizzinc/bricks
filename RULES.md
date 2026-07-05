@@ -367,6 +367,8 @@ When outputting Bricks JSON (copy/paste schema), follow this exact structure. Th
 }
 ```
 
+> **`version` is defined here and nowhere else** — this is the single source of truth. It reflects the schema of live Bricks copy operations; sync it from a live JSON paste when Bricks is updated. Do not restate the version in other files.
+
 ### Element object structure
 ```json
 {
@@ -413,19 +415,31 @@ An element's `_cssGlobalClasses: ["zawhlo"]` means: apply the global class whose
 
 **3. Multiple global classes per element are valid.**
 ```json
-"_cssGlobalClasses": ["zwkehy"]
+"_cssGlobalClasses": ["zwkehy", "cavsdm"]
 // zwkehy → bt-hero__content
-// brx-animate is added automatically by Bricks when _interactions is present — never author it manually
+// cavsdm → brx-animate--stagger-delay
 ```
 
-**4. Animations are wired via `_interactions` — never via a class.**
-Bricks adds `brx-animate` to the element automatically when `_interactions` is configured. Do not add it manually to `_cssGlobalClasses`. The global class `vcvrjs` carries the full `brx-animate` CSS and must exist in the project — but it is never referenced directly in authored JSON.
+**4. Animations: `_interactions` + conditional `brx-animate`.**
+Whether `brx-animate` must be authored on the element depends on context. Resolved from live behaviour, July 2026. Full tier system: see `BRX-ANIMATE.md`.
 
+- **Standalone animated element** (an `_interactions` element that is NOT a child of a stagger parent) — `brx-animate` MUST be applied alongside the BEM class. It carries the timing/styling cascade; without it the animation will not render correctly.
 ```json
-// Animated element — _interactions only, no brx-animate in _cssGlobalClasses
-"_cssGlobalClasses": ["zwkehy"],
-"_interactions": [{"id": "xxxxxx", "trigger": "enterView", "action": "startAnimation", "animationType": "fadeInUp"}]
+// Standalone — BEM class + brx-animate (live ID e.g. vcvrjs)
+"_cssGlobalClasses": ["bt1hdng", "vcvrjs"],
+"_interactions": [{"id": "k7mx2p", "trigger": "enterView", "action": "startAnimation", "animationType": "fadeInUp"}]
 ```
+
+- **Child of a stagger parent** — when the parent carries `brx-animate--stagger-delay`, children do NOT need `brx-animate`; the stagger parent handles the cascade. Children get `_interactions` + their BEM class only. Duration and Delay stay blank in the panel for stagger children.
+```json
+// Parent — stagger class, no _interactions:
+"_cssGlobalClasses": ["bt1cont", "cavsdm"]
+// Child — no brx-animate needed:
+"_cssGlobalClasses": ["bt1item"],
+"_interactions": [{"id": "m3xk7q", "trigger": "enterView", "action": "startAnimation", "animationType": "fadeInUp"}]
+```
+
+- **Class IDs come from the live project** — `brx-animate` (`vcvrjs`) and `brx-animate--stagger-delay` (`cavsdm`) are live-project global class IDs; sync from the live JSON paste. If `.brx-animate` has been migrated to `global.css` per `BRX-ANIMATE.md`, apply it as a plain class instead of a global class reference — the class name on the element is what matters, not its registration.
 
 **5. `_cssId` is only for accessibility targets.**
 Only heading elements that are referenced by `aria-labelledby` get a `_cssId`. Never use `_cssId` for styling.
@@ -498,7 +512,7 @@ bt-[block]__[element]--[modifier]
 - Modifier = variant or state (`--dark`, `--featured`, `--active`)
 - **No positional names** (`__left`, `__right`, `__top`, `__bottom`)
 - **No layout names** — `__inner` → `__wrap`
-- Animation is handled via `_interactions` on the element — see `BRX-ANIMATE.md`. Bricks adds `brx-animate` automatically when an interaction is configured. Never author this class manually.
+- Animation is handled via `_interactions` on the element — see `BRX-ANIMATE.md` and Section 3 rule 4. Standalone animated elements also carry `brx-animate`; stagger children don't (the parent's `brx-animate--stagger-delay` handles it).
 
 ---
 
@@ -759,14 +773,14 @@ bt-stats                    ← block (one stat unit)
 %root%__prefix,
 %root%__suffix,
 %root%__counter .count {
-  font-size: var(--h5); /* FLAG: adjust per design */
-  font-weight: 700;
-  line-height: 1;
+  font-size: var(--h5);   /* OVERRIDE: display size on non-heading elements — FLAG: adjust per design */
+  font-weight: 700;       /* OVERRIDE: stat emphasis — deviates from text default */
+  line-height: 1;         /* OVERRIDE: tight display figure */
 }
 
 %root%__label {
-  font-size: var(--text-s);
-  color: var(--text-dark-muted);
+  font-size: var(--text-s);        /* OVERRIDE: smaller than body default */
+  color: var(--text-dark-muted);   /* OVERRIDE: muted variant */
 }
 ```
 
@@ -933,10 +947,10 @@ This spaces intro blocks, grids, and footer CTAs correctly within a container. O
   border: var(--border);
   border-radius: var(--radius);
 
-  /* 5. Typography */
-  font-size: var(--text-m);
-  font-weight: 500;
-  color: var(--text-dark);
+  /* 5. Typography — deliberate overrides ONLY. Default = declare nothing.
+     ACSS owns font-family, font-size, weight, line-height, color globally. */
+  font-size: var(--text-s);        /* OVERRIDE: smaller than semantic default */
+  color: var(--text-dark-muted);   /* OVERRIDE: muted variant */
 
   /* 6. Transitions */
   transition: var(--transition);
@@ -980,10 +994,10 @@ gap: var(--space-xxl);
 padding-block: var(--section-space-xl);
 row-gap: var(--paragraph-spacing);
 
-/* Typography */
-font-size: var(--text-xs);
-letter-spacing: 0.12em;   /* fine-tuning only — no token for this */
-font-weight: 500;         /* no token — use raw value */
+/* Typography — every line must be a deliberate override, never a restated default */
+font-size: var(--text-xs);       /* OVERRIDE: smaller than semantic default */
+letter-spacing: 0.12em;          /* OVERRIDE: fine-tuning — no token */
+font-weight: 500;                /* OVERRIDE: deviates from ACSS global — no token */
 
 /* Layout */
 grid-template-columns: 1.6fr 0.9fr;  /* custom ratio — no token */
@@ -1305,7 +1319,7 @@ font-weight: 500;
 - Do not hardcode class names inside a global class CSS block — always use `%root%` for every selector
 - Do not use `!important` to override framework specificity — use double selector instead: `%root%-card%root%-card`
 - Do not apply `position: sticky` inside a container with `overflow: hidden` — sticky will silently break. Always `overflow: unset` the container first.
-- Do not add `brx-animate` to `_cssGlobalClasses` — Bricks applies it automatically when `_interactions` is present. Never author it manually.
+- Do not omit `brx-animate` on standalone animated elements, and do not add it to stagger children — see Section 3 rule 4 and `BRX-ANIMATE.md` for the conditional rule.
 - Do not write `display: flex` or `flex-direction: column` in BEM CSS for `block` or `container` elements — Bricks applies both automatically via `@layer bricks`. Only write flex overrides: `flex-direction: row`, `align-items: center`, `gap`, etc.
 - Do not omit gap on containers — Auto Contextual Spacing is OFF. Always declare gap explicitly.
 - Do not use `%root%` in `_cssCustom` JSON fields — hardcode the class name there. `%root%` is panel-only.
@@ -1322,12 +1336,46 @@ font-weight: 500;
 | `ACSS-TOKENS.md` v4.0 | Project-agnostic token catalogue — values from `:root` paste |
 | `ACSS-AUTO.md` v1.2 | What ACSS handles automatically — do not duplicate |
 | `ACSS-CHEATSHEET.md` v1.0 | All utility classes + breakpoint modifier syntax |
-| `OUTPUT-MODES.md` v1.0 | Bricks-ready vs Standalone preview modes |
+| `OUTPUT-MODES.md` v1.1 | Bricks-ready vs Standalone preview modes |
+| `PAGE-MODE.md` v1.1 | Full-page conversion protocol — manifest, ID prefixes, shared classes, final assembly |
 | `BRX-ANIMATE.md` v1.1 | Bricks native interaction animation system — Tier 1 and Tier 2 patterns |
-| `LEARNINGS.md` | Session corrections — promoted entries noted inline |
+| `GSAP.md` v1.0 | bt-animate.js GSAP/ScrollTrigger framework — presets, stagger, parallax, masks |
+| `SLIDERS.md` | Slider component patterns |
+| `LEARNINGS.md` | Session corrections — every entry carries a Status field |
 | `BRICKS-ELEMENTS.md` v1.0 | Native element schemas and component identification rules |
 
 ---
 
-*End of RULES.md — version 2.3*
+## 16. BANNED PROPERTY LINT — self-audit before every output
+
+Before emitting any output, scan all CSS and `_cssCustom` strings for the list below.
+Each hit must carry `/* OVERRIDE: reason */` on the same line, or be removed:
+
+- `font-family` (any value)
+- `font-weight`, `line-height`, `letter-spacing` on headings/body text
+- `color: var(--text-dark)` / `var(--body-color)` / `var(--heading-color)` —
+  these ARE the defaults; declaring them is redundant
+- `font-size` equal to the element's semantic default (`--h2` on an h2, `--text-m` on body text, etc.)
+- `padding-block` / `padding-inline` / `padding` on `<section>` root classes
+- `padding`, `background`, `color`, `border-radius`, `transition`, `:hover`
+  on any `.btn--*` class
+- `padding`, `gap`, `border-radius`, `box-shadow`, `background` on any class
+  containing `card` (unless deliberately overriding the Card Framework — OVERRIDE comment required)
+- `display: flex` / `flex-direction: column` on `brxe-block` / `brxe-container` elements
+- Raw hex / px / rem values where a token exists
+
+Every output ends with the attestation line:
+
+```
+Lint: 0 banned declarations · [n] FLAGs · IDs valid
+```
+
+Full-page outputs additionally follow the per-section and page-level attestations in `PAGE-MODE.md`.
+
+Mechanical check before import: `node tools/lint-bricks-json.js output.json`
+
+---
+
+*End of RULES.md — version 2.4*
+*v2.4 (July 2026): Resolved brx-animate rule as conditional — standalone elements carry it, stagger children don't (Sections 3, 4, 14). Sanitised typography examples to OVERRIDE-annotated overrides only (Sections 6, 7). Declared JSON `version` single source of truth (Section 3). Added Banned Property Lint + attestation (Section 16). Added PAGE-MODE.md, GSAP.md, SLIDERS.md to reference files.*
 *v2.3: Promoted stable LEARNINGS.md entries into Sections 2, 3, 5, 6, 10, 14. Added CSS output format convention (Section 6). Added selection--alt to dark bg pattern (Section 5). Added container gap rule (Section 6). Updated "What not to do" list (Section 14).*

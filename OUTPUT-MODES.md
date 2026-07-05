@@ -1,6 +1,8 @@
 # OUTPUT-MODES.md — Code Generation Modes
 ## How Claude generates code in a Bricks Builder + ACSS environment
-Version: 1.0
+Version: 1.1
+
+> For full-page conversions, this file governs per-component output format; the page-level protocol (manifest, ID prefixes, shared classes, assembly) is in `PAGE-MODE.md`.
 
 ---
 
@@ -27,7 +29,7 @@ This means code generated outside of a live ACSS environment will look under-spa
 - Buttons get the class only (`.btn--primary`) — no padding, color, or hover CSS
 - Cards get BEM classes only — ACSS Card Framework handles padding, radius, shadow
 - Icons get `data-icon` attribute only — ACSS Icon Framework handles everything
-- Gap is omitted where Auto Contextual Spacing will apply it
+- Gap is ALWAYS declared explicitly — Auto Contextual Spacing is OFF (see RULES.md Section 6)
 - Typography properties (color, line-height, font-weight) omitted where ACSS global defaults apply
 
 **Output characteristics:**
@@ -160,4 +162,4 @@ Bricks assigns its own 6-char IDs on import. If you re-import JSON with differen
 
 ---
 
-*Last updated: Session Feb 2026*
+*Version 1.1 — July 2026: gap rule aligned with RULES.md (Auto Contextual Spacing is OFF); PAGE-MODE.md cross-reference added.*

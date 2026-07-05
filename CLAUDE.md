@@ -10,6 +10,11 @@ Read these in order before generating HTML, CSS, or Bricks JSON:
 6. PAGE-MODE.md — full-page conversion protocol (manifest → sectioned output)
 7. LEARNINGS.md — accumulated patterns and gotchas
 
+When the task involves animation or sliders, also read:
+- BRX-ANIMATE.md — Bricks native interaction system (Tier 1 / Tier 2, conditional brx-animate rule)
+- GSAP.md — bt-animate.js GSAP/ScrollTrigger framework
+- SLIDERS.md — slider component patterns
+
 ## Output standards
 - All designs use ACSS variables (example: --primary, --accent, --neutral)
 - All designs use ACSS utility classes where applicable

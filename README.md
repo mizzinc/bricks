@@ -18,11 +18,19 @@ The primary workflow is **design to code** — provide a screenshot or design re
 
 | File | Purpose |
 |---|---|
-| `RULES.md` | Master ruleset — element mapping, BEM naming, JSON schema, CSS patterns, output format, session start protocol |
+| `RULES.md` | Master ruleset — element mapping, BEM naming, JSON schema, CSS patterns, output format, banned property lint, session start protocol |
+| `PAGE-MODE.md` | Full-page conversion protocol — manifest, ID prefixes, page-shared classes, final assembly |
 | `ACSS-TOKENS.md` | Complete ACSS token catalogue — every available variable by category. Values supplied per-project via `:root` paste |
 | `ACSS-AUTO.md` | What ACSS handles automatically — section padding, buttons, cards, typography defaults. Never duplicate these in custom CSS |
 | `ACSS-CHEATSHEET.md` | Full utility class reference with breakpoint modifier syntax |
 | `OUTPUT-MODES.md` | Two output modes — Bricks-ready (default) and Standalone preview with ACSS simulation |
+| `BRICKS-ELEMENTS.md` | Native Bricks element schemas — confirmed JSON per element type |
+| `BRX-ANIMATE.md` | Bricks native interaction animation system — Tier 1 / Tier 2 patterns |
+| `GSAP.md` | bt-animate.js GSAP/ScrollTrigger framework — presets, stagger, parallax, masks, counters |
+| `SLIDERS.md` | Slider component patterns |
+| `LEARNINGS.md` | Session corrections — every entry carries a Status field; stable rules get promoted into RULES.md |
+| `CLAUDE.md` | Session entry point — required reading order and output standards |
+| `tools/lint-bricks-json.js` | Pre-import validator — IDs, parent/child integrity, class refs, heading order, banned CSS |
 
 ---
 
@@ -32,7 +40,7 @@ The primary workflow is **design to code** — provide a screenshot or design re
 
 1. Create a Claude Project at [claude.ai](https://claude.ai)
 2. Go to **Project Knowledge → Add content**
-3. Upload all five `.md` files
+3. Upload all the `.md` files
 4. Add the Project Instructions below
 
 Files are loaded automatically at the start of every conversation in the project.
@@ -66,17 +74,24 @@ GitHub is the source of truth and version history. Re-upload to Project Knowledg
 You are assisting a senior WordPress developer build websites in Bricks Builder using ACSS 3.x.
 
 Before responding to any build request, read:
-- RULES.md — conventions, naming, JSON schema, CSS patterns
+- RULES.md — conventions, naming, JSON schema, CSS patterns, banned property lint
+- PAGE-MODE.md — full-page conversion protocol
 - ACSS-AUTO.md — what ACSS handles automatically (do not duplicate)
 - ACSS-TOKENS.md — available token catalogue
 - ACSS-CHEATSHEET.md — utility class reference
 - OUTPUT-MODES.md — output format rules
+- BRX-ANIMATE.md / GSAP.md / SLIDERS.md — when animation or slider work is involved
 
 Primary workflow: convert visual designs (screenshots, Figma exports, references) 
 directly to Bricks-ready HTML/CSS or JSON. Apply all conventions automatically.
 
+For full-page conversions, follow PAGE-MODE.md: manifest first, then sectioned
+output against it, then final assembly.
+
 Never stall on ambiguity. Always produce complete, paste-ready output.
 Use the CSS resolution hierarchy: utility class → ACSS variable → raw value + FLAG.
+Never declare what ACSS owns (RULES.md Section 16 — Banned Property Lint).
+End every output with the lint attestation line.
 Default output mode: Bricks-ready.
 ```
 
