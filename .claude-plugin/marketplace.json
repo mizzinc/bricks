@@ -1,0 +1,11 @@
+{
+  "name": "mizzinc",
+  "owner": { "name": "Mizzinc" },
+  "plugins": [
+    {
+      "name": "mizzinc-build",
+      "source": "./plugins/mizzinc-build",
+      "description": "Section-build pipeline for Bricks + GutenBricks + bt Foundation child themes"
+    }
+  ]
+}
