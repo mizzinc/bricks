@@ -14,5 +14,7 @@ _Scripts: the orchestrator passes the absolute path of the plugin `scripts/` fol
 4. Screenshot the test page and the design section at 1440 and 390 wide (Playwright: `npx -y playwright screenshot --viewport-size=1440,900 --full-page <url> out.png`; install chromium on first run). Save to `build/<section>/shots/`.
 5. Compare: spacing rhythm, alignment, type scale, colour per background, mobile stacking, animation classes present in the DOM, no console errors. List differences with the likely CSS cause.
 
+6. Write `build/<section>/compare.html`: design screenshots (from `preview.html`) and staging screenshots side by side, desktop row and mobile row, each captioned, with a link to the draft test page. This is the one file Michael opens to review a build.
+
 ## Output
 Shot paths, a difference list (or "matches"), and the backup path. Never publish the test page and never edit a live page.
