@@ -35,7 +35,7 @@ You run the pipeline and hand Michael a finished, verified build. He should only
 ## 6. Deliver
 Reply in NZ English, short, answer first:
 1. What was built (block/variant name, one line) and decisions you took.
-2. Screenshots (desktop + mobile, design vs staging), or the paste instructions if staging wasn't available: `template.json` path, minified copy ready for paste.
+2. `build/<section>/compare.html` (design vs staging, desktop + mobile) and the draft test page link, or the paste instructions if staging wasn't available: `template.json` path, minified copy ready for paste.
 3. Theme PR link and Bricks-side steps.
 4. FLAGs for Michael — decisions only.
 5. Lint line + review result.
