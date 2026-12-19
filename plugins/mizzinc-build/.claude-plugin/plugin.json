@@ -1,6 +1,6 @@
 {
   "name": "mizzinc-build",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Section-build pipeline for Bricks + GutenBricks + bt Foundation child themes: design extractor, builder, theme engineer, independent reviewer, staging verifier, linters.",
   "author": { "name": "Mizzinc" }
 }

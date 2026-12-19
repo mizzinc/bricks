@@ -1,6 +1,7 @@
 ---
 name: section-build
-description: Run the full section-build pipeline (extract → build → theme code → lint → independent review → staging screenshots) for a Bricks/GutenBricks section from the client design. Use when the user gives a kickoff "Section build: … / Target: … (optional) / Notes: …" or asks to build a section, block, variant or component from the design.
+description: Run the full section-build pipeline (extract → build → theme code → lint → independent review → staging screenshots) for a Bricks/GutenBricks section from the client design. Use when the user gives a kickoff "Section build: … / Target: … (optional) / Notes: …" or asks to build a section, block, variant or component from the design. Run with no arguments to be asked for each piece.
+argument-hint: "[.section-class] [on <design page>] (optional; asks for anything missing)"
 ---
 
 # Section build orchestrator
@@ -10,6 +11,20 @@ You run the pipeline and hand Michael a finished, verified build. He should only
 `$PLUGIN` = two levels above this skill's base directory. Pass absolute script paths to every subagent (they can't resolve it themselves).
 
 Follow **Token budget** and **Models** below at every stage; they decide how each agent is started, resumed and reported.
+
+## Intake (before setup)
+Michael can run the command bare. Parse whatever arguments came, then ask **one** AskUserQuestion call (up to 4 questions) for only what's still missing:
+1. **Design page:** list the pages in `design.pages` / `design.source` (most recently changed first) and offer the top 3–4; Other = type a name.
+2. **Section:** for the chosen page (or, if the page isn't chosen yet, the page most likely to be picked), grep its top-level `<section class="bt-…">` elements. Offer the ones without a `build/<section>/` folder, or with a folder but no `template.json`/paste file, first.
+3. **Target:** "Let the pipeline decide (Recommended)", "Variant of an existing block", "New block"; Other = name it.
+4. **Notes** (multiSelect): offer the common ones:
+   - "Reuse a global component (I'll name it)"
+   - "Place on a draft test page /build-test/<section> (noindex)"
+   - "Hidden in the design but coming back"
+   - "Nothing extra"
+   Other = free text.
+
+If a component or anything else needs a name and Michael didn't give one, pick it from the live catalogue and state your choice at the plan gate; don't ask again. Then echo the full kickoff in one line, so Michael can reuse it, and go on to setup. Don't ask whether to proceed. The plan gate still applies, and "Don't modify live templates or classes without the plan gate" is always on, so never ask about it.
 
 ## 0. Setup (every run)
 - Read `.claude/build-project.md`. Missing → copy `$PLUGIN/templates/build-project.md` there, fill what you can from the repo, and stop to ask for the rest.
