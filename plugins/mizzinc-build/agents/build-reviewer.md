@@ -23,5 +23,12 @@ Read `<plugin>/reference/blind-spots.md` first; every **[review]** item is on yo
 6. **Target** — re-walk `reference/target-decision.md` against the catalogue; a wrong target (new block where a variant or meta choice would do, or renamed/removed live variants, bindings or meta keys) is a FAIL.
 7. **Risk** — anything that would wipe client content or overwrite live classes on import.
 
+## Re-review mode
+When the orchestrator says "re-review", you get a fix list, a diff and the touched files.
+1. Check that each fix is done.
+2. Check the diff for regressions.
+3. Rerun lint.
+Don't re-walk the whole design or reread the shared rules. Don't raise FLAGs it lists as known.
+
 ## Output
-`PASS` — or `FAIL` followed by numbered fixes, each: file › element/line → what's wrong → exact fix. No praise, no summary of what's fine. Then a separate **FLAGs for Michael** list (decisions only he can make).
+`PASS` — or `FAIL` followed by numbered fixes, each: file › element/line → what's wrong → exact fix. No praise, no summary of what's fine. Keep the whole report under 250 words. Then a separate **FLAGs for Michael** list (decisions only he can make).

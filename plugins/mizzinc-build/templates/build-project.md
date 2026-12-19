@@ -20,7 +20,8 @@ class_css:            # plain/utility classes, for the invented-class check
 live_classes: .claude/live/global-classes.json   # Bricks > Settings > Global classes export (refresh after each import)
 live_templates: .claude/live/templates/          # exported block templates, for "variant of" and edit-in-place work
 plan_gate: auto        # auto = proceed unless open questions/FLAGs need a decision; ask = always wait for OK
-max_fix_loops: 2
+max_fix_loops: 2       # loops that change shipping files; doc/harness fixes don't count
+theme_deploy: ask      # ask = ping Michael to upload | ssh = orchestrator deploys (record host/user/key path in the client notes, not here) | actions = merged PR deploys
 ---
 
 # Child theme file map
