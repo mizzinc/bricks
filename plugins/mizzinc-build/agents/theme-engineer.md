@@ -25,6 +25,9 @@ _Scripts: the orchestrator passes the absolute path of the plugin `scripts/` fol
 - No speculative code: no options, hooks or abstractions that nothing uses yet. No debug output.
 - Never touch the parent Bricks theme or plugins.
 
+## Test pages
+A test harness `<link>`s the shipped CSS; never paste a copy of it. When resumed with fixes, change only the listed items and report in ≤150 words.
+
 ## Deliver
 1. Branch `build/<section-or-task>`, commit with a message that says what and why.
 2. Run `bash <scripts>/lint-theme.sh origin/main` and fix to exit 0.
